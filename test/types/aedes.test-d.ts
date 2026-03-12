@@ -1,4 +1,3 @@
-
 import { IncomingMessage } from 'node:http'
 import { Socket } from 'node:net'
 import type {
@@ -7,9 +6,12 @@ import type {
   Client,
   Connection
 } from '../../aedes'
-import Aedes, { createBroker } from '../../aedes'
+import Aedes, { AedesOptions, createBroker } from '../../aedes'
 import type { AedesPublishPacket, ConnackPacket, ConnectPacket, PingreqPacket, PublishPacket, PubrelPacket, Subscription, SubscribePacket, UnsubscribePacket } from '../../types/packet'
 import { expectType } from 'tsd'
+
+// Test for createBroker function
+expectType<(options?: AedesOptions) => Aedes>(createBroker)
 
 // Aedes server
 let broker = createBroker()
@@ -21,6 +23,7 @@ broker = new Aedes({
   heartbeatInterval: 60000,
   connectTimeout: 30000,
   maxClientsIdLength: 23,
+  keepaliveLimit: 0,
   preConnect: (client: Client, packet: ConnectPacket, callback) => {
     if (client.req) {
       callback(new Error('not websocket stream'), false)
