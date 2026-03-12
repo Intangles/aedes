@@ -68,6 +68,9 @@ type PublishedHandler = (
   callback: (error?: Error | null) => void
 ) => void;
 
+export type DeliverFunc = (packet: AedesPublishPacket, callback: () => void) => void;
+export type DeliverFuncWrapper = (client: Client, func: DeliverFunc) => DeliverFunc;
+
 export interface AedesOptions {
   mq?: any;
   id?: string;
@@ -75,6 +78,7 @@ export interface AedesOptions {
   concurrency?: number;
   heartbeatInterval?: number;
   connectTimeout?: number;
+  keepaliveLimit?: number;
   queueLimit?: number;
   maxClientsIdLength?: number;
   preConnect?: PreConnectHandler;
@@ -83,6 +87,7 @@ export interface AedesOptions {
   authorizeSubscribe?: AuthorizeSubscribeHandler;
   authorizeForward?: AuthorizeForwardHandler;
   published?: PublishedHandler;
+  wrapDeliveryFunc?: DeliverFuncWrapper;
 }
 
 export default class Aedes extends EventEmitter {
@@ -156,4 +161,5 @@ export default class Aedes extends EventEmitter {
   authorizeSubscribe: AuthorizeSubscribeHandler
   authorizeForward: AuthorizeForwardHandler
   published: PublishedHandler
+  wrapDeliveryFunc: (client: Client, func: DeliverFunc) => DeliverFunc
 }
