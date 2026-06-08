@@ -192,7 +192,7 @@ function storeRetained (packet, done) {
 function emitPacket (packet, done) {
   if (this.client) {
     packet.clientId = this.client.id
-    if (!/^[0-9]{15}$/.test(this.client.id)) {
+    if (!/^[0-9]{15}$/.test(this.client.id) || this.broker.liveBridgeEmit === true) {
       this.broker.mq.emit(packet, done)
     }
   } else {
